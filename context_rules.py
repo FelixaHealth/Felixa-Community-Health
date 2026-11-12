@@ -23,7 +23,7 @@ _MENTION = [
     re.compile(rf"\b{_REPORTING}\b[^.!?]{{0,40}}\b{_APOLOGY}\b", re.I),                                                   # I called you an idiot, and I am sorry
     re.compile(rf"\b(?:he|she|they|someone|somebody|people|everyone|you|[A-Z][a-z]+)\s+(?:just\s+|also\s+|actually\s+)?(?:call(?:ed)|sa(?:id)|wr(?:ote)|text(?:ed)|insult(?:ed)|told)\s+(?:me|us|him|her|them)\b", re.I),   # he called me an idiot
     re.compile(r"\b(?:the|that)\s+(?:word|term|insult|slur)\b", re.I),                                                    # the word "idiot"
-    re.compile(r"\bis\s+(?:it|that|\"?\w+\"?)\s+(?:ok(?:ay)?|rude|offensive|a (?:bad|rude) word|an insult)\b", re.I),     # is idiot a bad word / is it okay to say
+    re.compile(rf'\bis\s+(?:it|that)\s+(?:ok(?:ay)?|rude|offensive|allowed|fine)\s+to\s+(?:say|call|use|write|type)\b|\bis\s+["\']?(?:{HOSTILE_WORDS})["\']?\s+(?:a\s+)?(?:bad|rude|offensive|swear)\s+word\b', re.I),     # is it okay to call someone that / is idiot a bad word
     re.compile(r"\b(?:call(?:ed|ing)|sa(?:id|ying)|word|wrote)\s+(?:me|you|him|her|them)?\s*[“\"'‘]", re.I),            # called me "idiot"
 ]
 # 2. self: the word is aimed at the speaker

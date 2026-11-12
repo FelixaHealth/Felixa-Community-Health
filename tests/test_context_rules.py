@@ -59,6 +59,10 @@ CASES = [
     ("Why did you call him an idiot?", {'mention'}),
     ("He said: 'you are pathetic'", {'mention'}),
     ("I said you were an idiot and I meant it", set()),
+    # found on the demo chat: ordinary questions and requests are not mentions of an insult
+    ("Is it okay to ask silly questions?", set()),
+    ("Jonas, this is not okay. Please stop.", set()),
+    ("Is it okay to say that to a teammate?", {'mention'}),
 ]
 
 
