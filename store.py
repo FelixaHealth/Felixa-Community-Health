@@ -364,6 +364,31 @@ def timestamp_span(aid):
     return (min(stamps), max(stamps)) if stamps else None
 
 
+def scope(aid) -> dict:
+    """What an analysis covers, for the top of the results pages: {'platform', 'sources': [{'name', 'n'}], 'source_count', 'comments', 'rated', 'members', 'first', 'last', 'span', 'dated'}.
+    Only the messages inside the review period count. Anything that is not known is None (members when no message names its writer, the time frame when no message has a date).
+    Under Incognito the writers are only counted and the sources only counted, never named; the time frame is days, never clock times."""
+    a = get_analysis(aid)
+    units = units_for(aid, in_period=True)
+    hidden = bool(a and a['incognito'])
+    senders = {str(u['sender']).strip() for u in units if u.get('sender')}
+    by_source: dict = {}
+    for u in units:
+        name = u.get('source_label') or 'Upload'
+        by_source[name] = by_source.get(name, 0) + 1
+    stamps = [x for x in (parse_ts(u.get('timestamp')) for u in units) if x]
+    first, last = (min(stamps), max(stamps)) if stamps else (None, None)
+    span = ''
+    if first:
+        days = (last.date() - first.date()).days + 1
+        span = '1 day' if days == 1 else f'{days} days' if days < 14 else f'{round(days / 7)} weeks' if days < 60 else f'{round(days / 30.4)} months'
+    rated = a['rated_units_total'] if a and a['rated_units_total'] is not None else None
+    sources = [] if hidden else [{'name': n, 'n': c} for n, c in sorted(by_source.items(), key=lambda kv: -kv[1])]
+    members = len(senders) if senders else (a['members'] if a and a['members'] else None)
+    return {'platform': (a['channel'] if a else '') or '', 'sources': sources, 'source_count': len(by_source), 'comments': len(units), 'rated': rated, 'members': members, 'members_known': bool(senders),
+            'first': first.date() if first else None, 'last': last.date() if last else None, 'span': span, 'dated': len(stamps), 'hidden': hidden}
+
+
 def ensure_readings(aid):
     """Reads the wording of every message of the analysis that has not been read yet, once, and saves the labels of the context rules (`context_rules`): 'mention', 'self',
     'fake_apology', or '-' for none. Only these labels leave this function: the measures still never see a message text."""

@@ -1825,7 +1825,7 @@ def results_page(request: Request, aid: AnalysisId):
         return render(request, 'results.html', home=home, rid=aid, aid=aid, a=a, rnav=[], assets='', flagged_n=0, answers_n=0, units_n=store.count_units(aid))
     ctx = results_context(aid)
     flagged_n = len((ctx['vibe'] or {}).get('flagged') or []) if ctx.get('vibe') and ctx['vibe'].get('status') == 'ok' else 0
-    return render(request, 'results.html', home=home, rid=aid, flagged_n=flagged_n, answers_n=len(ctx.get('answers') or []), rnav=results_nav(aid, ctx, 'overview'), **ctx)
+    return render(request, 'results.html', home=home, rid=aid, flagged_n=flagged_n, answers_n=len(ctx.get('answers') or []), rnav=results_nav(aid, ctx, 'overview'), scope=store.scope(aid), **ctx)
 
 
 @app.get('/analysis/{aid}/results/{screen}', response_class=HTMLResponse)
@@ -1856,7 +1856,7 @@ def results_screen(request: Request, aid: AnalysisId, screen: str, compare: str 
             extra['ph'] = ph
             extra['ph_cat_figure'] = vibe_check.figure(lambda w: bei_charts.phase_chart(ph['categories'], title='Escalation and deescalation by family', width=w)) if ph['any'] else ''
             extra['ph_attr_figure'] = vibe_check.figure(lambda w: bei_charts.phase_chart(ph['attributes'], title='Escalation and deescalation by tone', width=w)) if ph['any'] else ''
-    return render(request, 'screen.html', screen=screen, title=RESULT_SCREENS[screen][0], act=act, rnav=nav, **extra, **ctx)
+    return render(request, 'screen.html', screen=screen, title=RESULT_SCREENS[screen][0], act=act, rnav=nav, scope=store.scope(aid), **extra, **ctx)
 
 
 @app.get('/analysis/{aid}/incident/{n}', response_class=HTMLResponse)

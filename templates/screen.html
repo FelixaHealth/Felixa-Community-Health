@@ -3,6 +3,7 @@
 <div class="shell"><div class="stage results-screen">
 {{ assets|safe }}
 {% include "_rnav.html" %}
+{% include "_scope.html" %}
 {% if screen == 'vibe' %}
 {% if vibe_html %}{{ vibe_html|safe }}{% endif %}
 {% elif screen == 'health' %}

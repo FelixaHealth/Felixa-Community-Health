@@ -1270,3 +1270,8 @@ svg.hr-over{width:100%;display:block;margin:0 auto}.hr-va svg.hr-over{max-height
 @media(max-width:600px){.hr-node>.hr-fl{width:50px;min-width:50px}}
 
 .lg.ring{background:#1f3a2e;box-shadow:0 0 0 2px #d03b3b}
+
+/* What was analysed: one compact line of facts at the top of the results pages */
+.scope{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:flex-start;padding:10px 16px;margin:0 0 12px;background:#fffdf8;border:1px solid #e6e2d4;border-radius:14px}
+.scope>div{display:flex;flex-direction:column;min-width:0}.scope small{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#6b7268}.scope strong{font-size:15px;font-weight:600;overflow-wrap:anywhere}.scope span{font-size:12px;color:#6b7268}
+@media(max-width:600px){.scope{gap:8px 18px;padding:9px 12px}.scope>div{flex:1 1 40%}}

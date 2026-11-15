@@ -3,6 +3,7 @@
 <div class="shell"><div class="stage results-hub">
 {{ assets|safe }}
 {% if rnav %}{% include "_rnav.html" %}{% endif %}
+{% include "_scope.html" %}
 {% if home %}{% include "_result_cards.html" %}
 {% endif %}
 {% for title, reason in (gaps or []) %}<section class="hcard gap"><div class="eyebrow">Not available</div><h2>{{ title }}</h2><p>{{ reason }}</p></section>{% endfor %}
