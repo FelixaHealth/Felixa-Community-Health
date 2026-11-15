@@ -7,7 +7,7 @@ Felixa Community Health already rates every message on 13 tones (0 to 3) and run
 3. **Badges**: seven things a community can earn, each with its rule.
 4. **Since your last check**: the same numbers saved after every check, so the next check shows what moved, when the two checks are alike enough to compare.
 
-Everything here describes wording in the messages. It says nothing about any person or team. A language model made the ratings, trained people have not checked them yet, and every cut-off below is our own starting choice, not a validated norm. The page, the PDF and the CSV all say so.
+Everything here describes wording in the messages. It says nothing about any person or team. A language model made the ratings, and every cut-off below is our own starting choice, not a validated norm. The page, the PDF and the CSV all say so.
 
 All the rules, and the wording of the cards, alerts, notes and badges, live in `measures.py`. The templates and `measures_export.py` add only headings, column names and a few short lines. This file explains the rules.
 

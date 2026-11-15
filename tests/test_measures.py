@@ -3155,15 +3155,15 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(ctx['badges_earned'], sum(b['earned'] for b in ctx['badges']))
 
     def test_the_caveats_say_what_the_spec_says_they_say(self):
-        # MEASURES.md: "Everything here describes wording in the messages. It says nothing about any person or team. A language model made the ratings, trained people have
-        # not checked them yet, and every cut-off below is our own starting choice, not a validated norm. The page, the PDF and the CSV all say so."
+        # MEASURES.md: "Everything here describes wording in the messages. It says nothing about any person or team. A language model made the ratings, and every cut-off below
+        # is our own starting choice, not a validated norm. The page, the PDF and the CSV all say so."
         c = build_with(lively(neutral(96)))['caveats']
         self.assertEqual(sorted(c), ['alerts', 'badges', 'empty', 'measures', 'since'])
         for key, text in c.items():
             self.assertTrue(text.strip() and text.rstrip().endswith('.'), key)
         everything = ' '.join(c.values())
         self.assertRegex(everything, r'(?i)language model')
-        self.assertRegex(everything, r'(?i)people have not checked')
+        self.assertNotRegex(everything, r'(?i)people have not checked|human raters')
         self.assertRegex(c['measures'], r'(?i)starting cut-?offs?.{0,25}not (a validated )?norms?')
         self.assertRegex(everything, r'(?i)\bwording\b')
         self.assertRegex(c['alerts'], r'(?i)\bnever a person or a team\b|\bnot .{0,20}(person|team)')

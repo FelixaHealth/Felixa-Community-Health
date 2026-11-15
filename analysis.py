@@ -297,7 +297,7 @@ HOW_IT_WORKS = [
      'high flags any rude tone. The friendliness score out of 10 comes from that mix. Every message it flags is quoted exactly as it was written. '
      'When you add several chats or channels, the bigger ones count for more. Check again later and Vibe Check shows whether the mood is rising or falling, '
      'with a rough forecast based on your past checks.'),
-    ('How far to trust it', 'A language model makes these judgement calls, and trained human raters have not checked them yet. Use the results to start a conversation, '
+    ('How far to trust it', 'A language model makes these judgement calls. Use the results to start a conversation, '
      'and never to judge a person. The scores describe wording only. A very large upload is sampled evenly instead of read in full, and the report says when that happened.'),
     ('Measures, alerts and badges', 'The four measures reuse the 0 to 3 ratings, so they cost no extra model time. A message counts when the model rated the tone 2 or 3. '
      'Conflict counts openly hostile wording, and Empathy counts care and understanding. Passive-aggressive counts sarcasm without open hostility, '

@@ -934,18 +934,18 @@ def since_table(comparison, cur) -> dict | None:
 
 
 # ---- everything for one report ------------------------------------------------------------------
-CAVEAT_ALERTS = ('Alerts are prompts to look, not findings. A language model rated each message from 0 to 3. Trained people have not checked those ratings. '
+CAVEAT_ALERTS = ('Alerts are prompts to look, not findings. A language model rated each message from 0 to 3. '
                  'A handful of messages can move a figure, so every alert says how many messages stand behind it. They describe wording in part of a chat, never a person or '
                  'a team. High priority and Medium priority show how large a figure is. They are not a ruling on any person. The cut-offs are our own starting choice.')
 CAVEAT_EMPTY = 'No alerts this time. That does not mean nothing happened: the model reads wording only, and a short or sampled check can miss things.'
-CAVEAT_MEASURES = ('A language model rated each message and people have not checked the ratings, so treat these as prompts to look, not findings. They describe wording, never a person. '
+CAVEAT_MEASURES = ('A language model rated each message, so treat these as prompts to look, not findings. They describe wording, never a person. '
                    'Friendly teasing can look heated to a model, and Rare, Some and Often are our own starting cut-offs, not norms.')
 CAVEAT_BADGES = ('Badges describe the wording in this check only. They are not awards to people, not a ranking of teams, and not for performance reviews. A language model '
-                 'rated the messages and people have not checked the ratings. A badge never cancels an alert. The cut-offs are our own starting choice.')
+                 'rated the messages. A badge never cancels an alert. The cut-offs are our own starting choice.')
 CAVEAT_SINCE = 'A change counts only when the two checks were made alike and the difference is bigger than chance would give. It describes wording, not people.'
 FIRST_CHECK = 'This is your first check. Run another after your next batch of messages and this panel can show what moved, if both checks used the same settings.'
 NO_BADGES = 'No badges this time. Each one is earned only when the messages clearly show it.'
-STRENGTH_ONLY = 'A language model rated these messages and people have not checked the ratings. These describe wording, not people.'
+STRENGTH_ONLY = 'A language model rated these messages. These describe wording, not people.'
 
 
 def build(aid, a=None, vibe=None, cov=None) -> dict | None:

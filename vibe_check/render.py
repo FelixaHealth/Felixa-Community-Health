@@ -288,8 +288,8 @@ METHOD = ('Vibe Check reads every message and sorts it into friendly, neutral or
           '"Other small sources" to keep the page short. A message over 500 characters is read in full, as passages that each count as one message. '
           'A very large upload is read in batches and sampled evenly, and a sampled source counts as its sample. Trend lines and the forecast need at '
           'least two checks. They compare your saved checks as they are, so if you changed the sensitivity between two of them, part of the change may '
-          'come from that setting. The forecast is a rule of thumb that shows a direction, not a promise. A language model makes these judgement calls '
-          'and trained human raters have not checked them yet, so treat every figure as a starting point for a conversation.')
+          'come from that setting. The forecast is a rule of thumb that shows a direction, not a promise. A language model makes these judgement calls, '
+          'so treat every figure as a starting point for a conversation.')
 
 # Shown above the per-source meters, in the page and the PDF. The weight is the sample (`analyzed_n`, beside each meter), see engine.aggregate.
 IMPACT_NOTE = ('The Impact Score is the average of the source scores, weighted by the number of messages analysed from each source (shown '

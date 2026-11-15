@@ -58,7 +58,7 @@ def healthy(ctx, m, ms):
     if health.get('trend'):
         pts.append('Mood over time: ' + health['trend'])
     return {'verdict': verdict, 'points': pts, 'links': [('Open the Track tab', f'/analysis/{ctx["aid"]}/results#tab-track')],
-            'caution': 'A language model made the ratings and people have not checked them yet. Use this to start a conversation, never to judge a person.'}
+            'caution': 'A language model made the ratings. Use this to start a conversation, never to judge a person.'}
 
 
 def leaving(ctx, m, ms):
