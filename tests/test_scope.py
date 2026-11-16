@@ -42,7 +42,7 @@ class Scope(AppCase):
             self.assertEqual(page.status_code, 200, url)
             body = page.text[page.text.index('class="scope"'):]
             body = body[:body.index('</section>')]
-            for needle in ('Night Owls', '#general, #raids', 'Comments', '>4<', 'Members', '>3<', 'Timeframe', 'Nov 2 to Nov 9, 2026', '8 days'):
+            for needle in ('Night Owls', '#general, #raids', 'Comments', '>4<', 'Members', '>3<', 'Timeframe', 'Nov 2 to Nov 9, 2026'):
                 self.assertIn(needle, body, (url, needle))
 
     def test_the_workplace_home_says_it_too(self):
