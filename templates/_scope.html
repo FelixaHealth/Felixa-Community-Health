@@ -2,6 +2,6 @@
 <div><small>Chat</small><strong>{{ scope.name or 'This chat' }}</strong></div>
 {% if scope.platform or scope.sources or scope.source_count %}<div><small>From</small><strong>{% if scope.platform %}{{ scope.platform }}{% endif %}{% if scope.platform and scope.sources %} · {% endif %}{% if scope.sources %}{{ scope.sources[:3]|map(attribute='name')|join(', ') }}{% if scope.sources|length > 3 %} +{{ scope.sources|length - 3 }} more{% endif %}{% elif scope.source_count %}{{ scope.source_count }} source{{ '' if scope.source_count == 1 else 's' }}{% endif %}</strong></div>{% endif %}
 <div><small>Comments</small><strong>{{ '{:,}'.format(scope.comments) }}</strong>{% if scope.rated is not none and scope.rated != scope.comments %}<span>{{ '{:,}'.format(scope.rated) }} rated</span>{% endif %}</div>
-{% if scope.members %}<div><small>Members</small><strong>{{ scope.members }}</strong>{% if not scope.members_known %}<span>as entered</span>{% endif %}</div>{% endif %}
+{% if scope.members %}<div><small>Members</small><strong>{{ scope.members }}</strong></div>{% endif %}
 {% if scope.first %}<div><small>Timeframe</small><strong>{{ scope.first.strftime('%b %-d') }}{% if scope.last != scope.first %} to {{ scope.last.strftime('%b %-d, %Y') }}{% else %}, {{ scope.first.year }}{% endif %}</strong><span>{{ scope.span }}{% if scope.dated < scope.comments %} · dates on {{ scope.dated }} of {{ scope.comments }}{% endif %}</span></div>{% endif %}
 </section>{% endif %}
