@@ -385,7 +385,7 @@ def scope(aid) -> dict:
     rated = a['rated_units_total'] if a and a['rated_units_total'] is not None else None
     sources = [] if hidden else [{'name': n, 'n': c} for n, c in sorted(by_source.items(), key=lambda kv: -kv[1])]
     members = len(senders) if senders else (a['members'] if a and a['members'] else None)
-    return {'platform': (a['channel'] if a else '') or '', 'sources': sources, 'source_count': len(by_source), 'comments': len(units), 'rated': rated, 'members': members, 'members_known': bool(senders),
+    return {'name': (a['person_name'] if a else '') or '', 'platform': (a['channel'] if a else '') or '', 'sources': sources, 'source_count': len(by_source), 'comments': len(units), 'rated': rated, 'members': members, 'members_known': bool(senders),
             'first': first.date() if first else None, 'last': last.date() if last else None, 'span': span, 'dated': len(stamps), 'hidden': hidden}
 
 

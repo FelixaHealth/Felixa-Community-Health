@@ -45,6 +45,15 @@ class Scope(AppCase):
             for needle in ('Night Owls', '#general, #raids', 'Comments', '>4<', 'Members', '>3<', 'Timeframe', 'Nov 2 to Nov 9, 2026', '8 days'):
                 self.assertIn(needle, body, (url, needle))
 
+    def test_the_workplace_home_says_it_too(self):
+        aid = self.chat(name='Home Co')
+        page = self.client.get(f'/?w={aid}')
+        self.assertEqual(page.status_code, 200)
+        body = page.text[page.text.index('class="scope"'):]
+        body = body[:body.index('</section>')]
+        for needle in ('Home Co', '#general, #raids', 'Comments', 'Members', 'Timeframe'):
+            self.assertIn(needle, body, needle)
+
     def test_incognito_counts_the_sources_and_members_but_names_none_and_shows_no_clock_time(self):
         aid = self.chat(name='Hidden Co', incognito=True)
         s = self.store.scope(aid)

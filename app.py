@@ -628,7 +628,7 @@ def index(request: Request, w: int = 0):
     focus = store.get_analysis(w) if w else None
     cur = current_workplace(focus, names)
     home = home_view(cur['id']) if cur else None
-    return render(request, 'index.html', home=home, focus=focus, alert_count=home['alerts'] if home else 0)
+    return render(request, 'index.html', home=home, focus=focus, alert_count=home['alerts'] if home else 0, scope=store.scope(cur['id']) if cur else None)
 
 
 @app.get('/new')
