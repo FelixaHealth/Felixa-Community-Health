@@ -27,6 +27,7 @@
 <p class="small-note">A phone can only install it from a secure address (https) or from the computer that runs it. On your home Wi-Fi, Add to Home Screen still puts the icon on the home screen.</p></div></section>
 <section class="panel set-card" aria-labelledby="set-about"><div class="set-head"><span class="set-ic c-blue">{{ icon('layers') }}</span><div><h2 id="set-about">About this app</h2></div></div>
 <dl class="set-facts"><div><dt>Version</dt><dd>{{ version }}</dd></div><div><dt>Workplaces</dt><dd>{{ workplace_count }}</dd></div><div><dt>Your data is kept in</dt><dd><code>{{ data_folder }}</code></dd></div><div><dt>Engine on this computer</dt><dd>{{ 'On' if local_enabled else 'Off, Claude only' }}</dd></div></dl>
+<p><button class="btn quiet" type="button" data-show-welcome>Show the welcome screen</button></p>
 </section>
 
 <section class="danger-panel" id="danger" aria-labelledby="danger-title"><div class="danger-head"><span class="danger-ic">{{ icon('warning') }}</span><div><h2 id="danger-title">Danger zone</h2><p>This is permanent. Download the PDFs or CSVs you need first.</p></div></div>

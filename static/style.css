@@ -1277,3 +1277,40 @@ svg.hr-over{width:100%;display:block;margin:0 auto}.hr-va svg.hr-over{max-height
 @media(max-width:600px){.scope{gap:8px 18px;padding:9px 12px}.scope>div{flex:1 1 40%}}
 
 .welcome-logo{border-radius:20px}
+
+/* ===== welcome screen (the same as Felixa Hermit's, with no glow) ===== */
+#welcome{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:5000;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));box-sizing:border-box;text-align:center;color:#f3f6fb;background:radial-gradient(ellipse 80% 55% at 50% 36%,#15171c 0,#0c0e12 45%,#06080c 100%);overflow:hidden;transition:opacity .42s ease,transform .42s ease}
+html.wl-on #welcome{display:flex}
+#welcome.wl-out{opacity:0;transform:scale(1.04);pointer-events:none}
+html.wl-on,html.wl-on body{overflow:hidden}
+#welcome::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background-image:radial-gradient(1.4px 1.4px at 12% 22%,rgba(255,200,130,.7),transparent),radial-gradient(1.2px 1.2px at 82% 18%,rgba(255,200,130,.55),transparent),radial-gradient(1.6px 1.6px at 70% 74%,rgba(255,190,110,.5),transparent),radial-gradient(1.2px 1.2px at 24% 80%,rgba(255,200,130,.6),transparent),radial-gradient(1px 1px at 48% 10%,rgba(255,230,190,.6),transparent),radial-gradient(1.4px 1.4px at 90% 52%,rgba(255,200,130,.5),transparent),radial-gradient(1px 1px at 6% 56%,rgba(255,230,190,.5),transparent);animation:wlTw 5s ease-in-out infinite alternate;pointer-events:none}
+.wl-stage{position:relative;width:min(72vw,40vh,330px);height:min(72vw,40vh,330px);flex:none}
+.wl-ring{position:absolute;top:0;left:0;width:100%;height:100%}
+.wl-r1{animation:wlSpin 16s linear infinite}
+.wl-r2{animation:wlSpin 26s linear infinite reverse}
+.wl-orbit{position:absolute;top:0;left:0;width:100%;height:100%;animation:wlSpin 8s linear infinite}
+.wl-orbit i{position:absolute;top:-4px;left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:#ffd08a}
+.wl-disc{position:absolute;top:9%;left:9%;right:9%;bottom:9%;border-radius:50%;overflow:hidden}
+.wl-scan{position:absolute;left:0;right:0;top:-6%;height:3px;background:linear-gradient(90deg,transparent,rgba(255,214,150,.95),transparent);animation:wlScan 3.8s ease-in-out infinite}
+.wl-logowrap{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.wl-logo{width:88%;height:auto;opacity:0;transform:scale(.8)}
+#welcome.wl-ready .wl-logo{animation:wlIn .9s cubic-bezier(.2,.8,.2,1) both,wlFloat 4.6s ease-in-out .9s infinite}
+.wl-start{opacity:0}
+#welcome.wl-done .wl-start{animation:wlFade .6s ease both}
+.wl-w{display:inline-block;white-space:nowrap}
+.wl-ch{display:inline-flex;justify-content:center;white-space:pre;vertical-align:baseline}
+.wl-x{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;font-size:.84em;color:#ff9a3c}
+.wl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wl-h{margin:6px 0 0;font-size:clamp(26px,5.4vw,38px);font-weight:800;letter-spacing:.01em;color:#fff}
+.wl-p{margin:0;max-width:30em;text-wrap:balance;font-size:clamp(15px,3.6vw,18px);line-height:1.55;color:#b9c2d0}
+.wl-start{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:210px;min-height:56px;margin-top:10px;padding:0 30px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffbb5c,#ff8a1f);color:#1b0f02;font-weight:800;font-size:20.5px;line-height:1;font-family:inherit;letter-spacing:.02em;cursor:pointer;box-shadow:0 0 0 1px rgba(255,200,130,.6);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.wl-start:active{transform:scale(.97)}
+.wl-start:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@keyframes wlSpin{to{transform:rotate(360deg)}}
+@keyframes wlScan{0%{top:-6%;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:104%;opacity:0}}
+@keyframes wlIn{from{opacity:0;transform:scale(.78)}to{opacity:1;transform:scale(1)}}
+@keyframes wlFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes wlFade{from{opacity:0}to{opacity:1}}
+@keyframes wlTw{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#welcome *,#welcome::before{animation:none!important;transition:none!important}.wl-logo,.wl-start{opacity:1!important;transform:none!important}.wl-scan,.wl-orbit{display:none}}
+@media print{#welcome{display:none!important}html.wl-on,html.wl-on body{overflow:visible}}

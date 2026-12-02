@@ -5057,3 +5057,26 @@ class InstallableApp(AppCase):
         js = self.client.get('/static/app.js').text
         self.assertIn("register('/sw.js')", js)
         self.assertIn('beforeinstallprompt', js)
+
+
+class WelcomeScreen(AppCase):
+    def test_every_page_carries_the_welcome_screen_and_its_script(self):
+        page = self.client.get('/').text
+        self.assertIn('id="welcome"', page)
+        self.assertIn('id="wl-start"', page)
+        self.assertIn('src="/static/welcome.js', page)
+        self.assertIn('Felixa Phantom monitors your community to keep people safe online.', page)
+        self.assertNotIn('wl-glow', page)
+        theme = self.client.get('/static/theme.js').text
+        self.assertIn('phantom-welcomed', theme)
+        self.assertIn('wl-on', theme)
+        js = self.client.get('/static/welcome.js').text
+        for needle in ('cipher(', 'wlc', 'sessionStorage.setItem', 'prefers-reduced-motion', '__showWelcome'):
+            self.assertIn(needle, js)
+        css = self.client.get('/static/style.css').text
+        for needle in ('@keyframes wlSpin', '@keyframes wlScan', 'html.wl-on #welcome', '.wl-start'):
+            self.assertIn(needle, css)
+        block = css[css.index('welcome screen (the same'):]
+        for glow in ('drop-shadow', 'text-shadow', 'wlPulse', 'wlBtn', 'wl-glow', 'rgba(255,170,70'):
+            self.assertNotIn(glow, block, 'the welcome screen has no glow')
+        self.assertIn('data-show-welcome', self.client.get('/settings').text)
