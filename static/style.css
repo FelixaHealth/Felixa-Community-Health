@@ -1314,3 +1314,5 @@ html.wl-on,html.wl-on body{overflow:hidden}
 @keyframes wlTw{from{opacity:.55}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#welcome *,#welcome::before{animation:none!important;transition:none!important}.wl-logo,.wl-start{opacity:1!important;transform:none!important}.wl-scan,.wl-orbit{display:none}}
 @media print{#welcome{display:none!important}html.wl-on,html.wl-on body{overflow:visible}}
+
+[data-install][hidden]{display:none!important}

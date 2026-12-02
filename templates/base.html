@@ -9,7 +9,7 @@
 {% set path = request.url.path %}
 <div class="menu-scrim no-print" data-menu-close></div>
 <aside class="sidebar no-print" id="side" aria-label="Main">
-<a class="side-logo" href="/"><img src="/static/logo_side.png" alt="Felixa Phantom" width="200" height="133"></a>
+<a class="side-logo" href="/"><img src="/static/logo_side.png" alt="Felixa Phantom" width="200" height="150"></a>
 <nav class="side-nav" aria-label="Site">
 <a class="side-link{% if path == '/' and not request.query_params.get('w') %} on{% endif %}" href="/"{% if path == '/' and not request.query_params.get('w') %} aria-current="page"{% endif %}>{{ icon('home') }}<span>Overview</span></a>
 <a class="side-link{% if cur and (path.endswith('/workspace') or '/step/' in path) or path == '/new' %} on{% endif %}" href="{{ '/analysis/%d/workspace'|format(cur.id) if cur else '/new' }}">{{ icon('building') }}<span>Workplace</span></a>
