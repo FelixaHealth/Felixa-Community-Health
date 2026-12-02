@@ -4,7 +4,7 @@
 * static/logo_wide.png      the whole picture on black (the public /logo.png)
 * static/logo_stacked.png   the square crop on black: the welcome page and the cover of the PDF report
 * static/report_cover.png   the whole picture, for the cover of the PDF report
-* static/felixa_logo.png, icon-192/512, apple-touch-icon, favicons and the Mac app icons: the square crop
+* static/felixa_logo.png, icon-192/512 and the maskable icons, apple-touch-icon, favicons and the Mac app icons: the square crop
 """
 import base64
 import io
@@ -45,6 +45,11 @@ def main():
     square.resize((1024, 1024), Image.LANCZOS).save(S / 'felixa_logo.png', optimize=True)
     for name, px in (('icon-512.png', 512), ('icon-192.png', 192), ('apple-touch-icon.png', 180), ('favicon-48.png', 48), ('favicon-32.png', 32)):
         square.resize((px, px), Image.LANCZOS).save(S / name, optimize=True)
+    for px in (512, 192):                                    # maskable: the phone cuts the icon to a circle or a rounded square, so the picture sits inside the middle 72 per cent
+        canvas = Image.new('RGB', (px, px), (0, 0, 0))
+        inner = int(px * 0.72)
+        canvas.paste(square.resize((inner, inner), Image.LANCZOS), ((px - inner) // 2, (px - inner) // 2))
+        canvas.save(S / f'icon-maskable-{px}.png', optimize=True)
     square.resize((48, 48), Image.LANCZOS).save(S / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
     small = io.BytesIO()
     square.resize((128, 128), Image.LANCZOS).save(small, 'PNG', optimize=True)

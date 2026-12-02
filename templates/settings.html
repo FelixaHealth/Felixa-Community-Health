@@ -19,6 +19,12 @@
 <p>{% if hosted and not login_offered %}This app runs online, where your own Claude login cannot be used, because it lives on your computer. Use the Felixa engine, the word rules or an API key.{% elif not login_offered %}Your Claude login is switched off for this app.{% elif login_ready %}<strong class="ok-word">Ready.</strong> Claude Code is installed, so the Claude engines that use your login can run. They count against your own Claude usage.{% else %}<strong class="warn-word">Claude Code was not found.</strong> Install it from claude.com/claude-code, run <code>claude</code> once and sign in, then reload this page.{% endif %}</p>
 <p class="small-note">To try it, open a check's Engine step and press <em>Test my Claude login</em>.</p></div></div></section>
 
+<section class="panel set-card" id="install" aria-labelledby="set-install"><div class="set-head"><span class="set-ic c-orange">{{ icon('plus') }}</span><div><h2 id="set-install">Install as an app</h2><p>Felixa Phantom opens in its own window, with its own icon.</p></div></div>
+<div class="set-body"><p><strong>Chrome or Edge on a computer:</strong> press <em>Install app</em> in the left menu, or the install icon at the right end of the address bar.</p>
+<p><strong>Safari on a Mac:</strong> File, then Add to Dock.</p>
+<p><strong>iPhone or iPad:</strong> open it in Safari, press Share, then Add to Home Screen.</p>
+<p><strong>Android:</strong> open it in Chrome, press the three dots, then Install app.</p>
+<p class="small-note">A phone can only install it from a secure address (https) or from the computer that runs it. On your home Wi-Fi, Add to Home Screen still puts the icon on the home screen.</p></div></section>
 <section class="panel set-card" aria-labelledby="set-about"><div class="set-head"><span class="set-ic c-blue">{{ icon('layers') }}</span><div><h2 id="set-about">About this app</h2></div></div>
 <dl class="set-facts"><div><dt>Version</dt><dd>{{ version }}</dd></div><div><dt>Workplaces</dt><dd>{{ workplace_count }}</dd></div><div><dt>Your data is kept in</dt><dd><code>{{ data_folder }}</code></dd></div><div><dt>Engine on this computer</dt><dd>{{ 'On' if local_enabled else 'Off, Claude only' }}</dd></div></dl>
 </section>

@@ -5023,3 +5023,37 @@ class WorkplaceManagement(AppCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class InstallableApp(AppCase):
+    def test_the_manifest_the_icons_and_the_service_worker_make_it_installable(self):
+        import json
+        from PIL import Image
+        m = json.loads(self.client.get('/manifest.webmanifest').text)
+        self.assertEqual((m['name'], m['display'], m['start_url'], m['scope']), ('Felixa Phantom', 'standalone', '/', '/'))
+        purposes = {(i['sizes'], i['purpose']) for i in m['icons']}
+        for need in (('192x192', 'any'), ('512x512', 'any'), ('192x192', 'maskable'), ('512x512', 'maskable')):
+            self.assertIn(need, purposes)
+        for icon in m['icons']:
+            r = self.client.get(icon['src'])
+            self.assertEqual((r.status_code, r.headers['content-type']), (200, 'image/png'), icon['src'])
+            import io
+            side = Image.open(io.BytesIO(r.content)).size
+            self.assertEqual(f'{side[0]}x{side[1]}', icon['sizes'], icon['src'])
+        sw = self.client.get('/sw.js')
+        self.assertEqual(sw.status_code, 200)
+        self.assertIn('javascript', sw.headers['content-type'])
+        self.assertEqual(sw.headers['cache-control'], 'no-cache')
+        self.assertIn('fetch', sw.text)
+        self.assertNotIn('caches.', sw.text, 'it must not cache pages that hold private messages')
+
+    def test_the_menu_has_an_install_button_and_settings_explains_it(self):
+        page = self.client.get('/').text
+        self.assertIn('data-install', page)
+        self.assertIn('Install app', page)
+        settings = self.client.get('/settings').text
+        self.assertIn('Install as an app', settings)
+        self.assertIn('Add to Home Screen', settings)
+        js = self.client.get('/static/app.js').text
+        self.assertIn("register('/sw.js')", js)
+        self.assertIn('beforeinstallprompt', js)

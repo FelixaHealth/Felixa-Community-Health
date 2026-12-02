@@ -247,3 +247,13 @@ document.querySelectorAll('[data-slider]').forEach((box) => {
     }
   } catch (e) { /* nothing saved */ }
 })();
+
+// Felixa Phantom as an app: the service worker makes the browser offer to install it, and the Install button of the side menu does it.
+(() => {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  let offer = null;
+  const buttons = document.querySelectorAll('[data-install]');
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); offer = e; buttons.forEach((b) => { b.hidden = false; }); });
+  window.addEventListener('appinstalled', () => { offer = null; buttons.forEach((b) => { b.hidden = true; }); });
+  buttons.forEach((b) => b.addEventListener('click', async () => { if (!offer) return; offer.prompt(); await offer.userChoice.catch(() => {}); offer = null; b.hidden = true; }));
+})();
