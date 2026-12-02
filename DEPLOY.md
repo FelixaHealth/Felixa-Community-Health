@@ -1,4 +1,4 @@
-# Felixa Community Health: online deployment
+# Felixa Phantom: online deployment
 
 Status: prepared and tested locally with fake models; not yet deployed to Railway.
 
@@ -6,7 +6,7 @@ Status: prepared and tested locally with fake models; not yet deployed to Railwa
 
 A model of its own needs a big, costly machine and is slow on a server's processor. The light setup runs only the web app and sends the reading to Claude through an API key, so a small service is enough (start with 1 GB of memory).
 
-1. In Railway, create a new project from the GitHub repository `FelixaHealth/Felixa-Community-Health`. It builds the `Dockerfile`.
+1. In Railway, create a new project from the GitHub repository `FelixaHealth/Felixa-Phantom`. It builds the `Dockerfile`.
 2. Add a volume to the service, mounted at `/data`. The database lives there. 1 GB is plenty.
 3. Under Variables, add:
    - `FELIXA_NO_LOCAL_MODEL` = `1` (no model server, no download)

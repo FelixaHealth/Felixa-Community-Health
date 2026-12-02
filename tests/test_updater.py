@@ -15,7 +15,7 @@ def zip_of(files) -> bytes:
     out = io.BytesIO()
     with zipfile.ZipFile(out, 'w') as z:
         for name, text in files.items():
-            z.writestr('Felixa-Community-Health-main/' + name, text)
+            z.writestr('Felixa-Phantom-main/' + name, text)
     return out.getvalue()
 
 

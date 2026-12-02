@@ -185,7 +185,7 @@ def _progress_rows(prog) -> list:
 def csv_rows(ctx) -> list:
     """The report as rows: the same blocks as the page and the PDF, with each chart as its table and every text as a cell."""
     a, vibe = ctx['a'], ctx['vibe']
-    rows = [['Felixa Community Health analysis', ctx['aid']], ['Workplace', a['person_name']], ['Kind', a['subject_type']], ['Area', a['person_role']], ['Chat', a['channel']],
+    rows = [['Felixa Phantom analysis', ctx['aid']], ['Workplace', a['person_name']], ['Kind', a['subject_type']], ['Area', a['person_role']], ['Chat', a['channel']],
             ['Model', a['model_used']],
             ['Generated', ctx['generated']]]
     if ctx['period']:

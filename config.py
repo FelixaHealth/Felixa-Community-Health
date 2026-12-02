@@ -1,4 +1,4 @@
-"""Paths, limits and model settings for Felixa Community Health.
+"""Paths, limits and model settings for Felixa Phantom.
 
 Environment variables are read when called, not at import, so a test or a second instance can point
 at its own data directory and model server without re-importing anything.
@@ -6,8 +6,8 @@ at its own data directory and model server without re-importing anything.
 import os
 from pathlib import Path
 
-PRODUCT = 'Felixa Community Health'
-PRODUCT_LONG = 'Felixa Community Health'
+PRODUCT = 'Felixa Phantom'
+PRODUCT_LONG = 'Felixa Phantom'
 VERSION = 'bei-1.0'
 
 BASE_DIR = Path(__file__).resolve().parent

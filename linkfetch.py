@@ -1,6 +1,6 @@
 """Reads the text of a public web page from a link.
 
-This is the one place where Felixa Community Health reaches out to the internet, and only for a link the person typed. Because the app may run on
+This is the one place where Felixa Phantom reaches out to the internet, and only for a link the person typed. Because the app may run on
 a server, the fetch refuses anything that is not a public address: a link to localhost, a private network, or a cloud metadata service
 would otherwise let a visitor use the app to read things only the server can reach. The check happens on the address the connection is
 actually made to (so a name that changes its answer between the check and the connection cannot slip through), on every redirect,
@@ -19,7 +19,7 @@ TIMEOUT = 12
 MAX_REDIRECTS = 3
 MAX_LINKS = 5
 PORTS = {80, 443, 8080, 8443}
-USER_AGENT = 'FelixaCommunityHealth/1.0 (reads one public page a person asked for)'
+USER_AGENT = 'FelixaPhantom/1.0 (reads one public page a person asked for)'
 
 
 class LinkError(ValueError):

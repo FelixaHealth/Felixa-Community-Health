@@ -1,6 +1,6 @@
-# Felixa Community Health
+# Felixa Phantom
 
-Upload or paste any communication: chat exports, comments, posts, transcripts, PDFs, Word files. Felixa Community Health reads it on a local language model and reports:
+Upload or paste any communication: chat exports, comments, posts, transcripts, PDFs, Word files. Felixa Phantom reads it on a local language model and reports:
 
 - **Measured behaviour.** 13 observable communication signals (Polite, Funny, Empathetic, Encouraging, Ignorant, Egocentric, Neurotic, Sarcastic, Agitated, Aggressive, Rude, Disrespectful, Judgmental) rated 0–3, with FAS, detection rate and expression strength for each, grouped as positive, tense and toxic.
 - **Measures over time, alerts and badges.** Built from the same ratings, with no extra model calls: four measures that follow the conversation (Escalation, Conflict, Empathy and Passive-aggressive) plus a 0 to 100 health score, short alerts that each come with a kind next step, badges for what the community does well, and a comparison with your last check. Each one says how many messages stand behind it. See [MEASURES.md](MEASURES.md).

@@ -5,10 +5,10 @@ ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 LABEL="com.felixa.community-health"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 UID_NOW="$(id -u)"
-say() { osascript -e "display dialog \"$1\" buttons {\"OK\"} default button 1 with title \"Felixa Always On\"" >/dev/null 2>&1; }
+say() { osascript -e "display dialog \"$1\" buttons {\"OK\"} default button 1 with title \"Felixa Phantom Always On\"" >/dev/null 2>&1; }
 
 if [ -f "$PLIST" ]; then
-  ANSWER="$(osascript -e 'display dialog "Felixa starts by itself when you log in, and keeps itself up to date." & return & return & "Turn this off?" buttons {"Keep it on", "Turn off"} default button "Keep it on" with title "Felixa Always On"' 2>/dev/null)"
+  ANSWER="$(osascript -e 'display dialog "Felixa starts by itself when you log in, and keeps itself up to date." & return & return & "Turn this off?" buttons {"Keep it on", "Turn off"} default button "Keep it on" with title "Felixa Phantom Always On"' 2>/dev/null)"
   case "$ANSWER" in
     *"Turn off"*)
       launchctl bootout "gui/$UID_NOW/$LABEL" 2>/dev/null

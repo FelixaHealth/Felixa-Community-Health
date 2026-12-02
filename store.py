@@ -1,4 +1,4 @@
-"""SQLite storage for Felixa Community Health.
+"""SQLite storage for Felixa Phantom.
 
 The schema is the original FELIXA schema (analyses, sources, communication_units, unit_ratings,
 behavior_metrics, findings) plus `jobs`, `vibe_runs` and the two tables of earlier checks, `vibe_history` and `measure_history`. An existing

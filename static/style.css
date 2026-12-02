@@ -9,7 +9,7 @@
 /* Larger, easier-to-scan reading and controls. */
 body{font-size:18px}.panel p,.lead,.results-head p{font-size:18px;line-height:1.65}.panel h2{font-size:28px}.panel h3{font-size:21px}.eyebrow{font-size:14px}.btn,.btn.large,.field,.option span,.toggle{font-size:17px}.field input,.field textarea,.field select{font-size:18px}.method-note,.panel p.small-note,small{font-size:16px}.panel p{max-width:72ch}.report-content h1{font-size:clamp(34px,5vw,48px);line-height:1.15}.report-content details{padding:16px 0;border-top:1px solid var(--line)}summary{font-size:18px;line-height:1.5}summary:focus-visible{outline:3px solid #8a5a08;outline-offset:4px}table{font-size:17px}th{font-size:14px}.report-content blockquote{margin:16px 0;padding:0 18px;border-left:3px solid var(--yellow)}.report-content :target{scroll-margin-top:24px}.report-grid small{font-size:15px}.report-grid a:hover{outline:2px solid var(--line2)}@media(max-width:720px){.panel{padding:22px}.panel h2{font-size:25px}.report-content .report-grid{gap:10px}.report-stat{padding:16px}.panel .actions{flex-wrap:wrap}}
 
-/* Felixa Community Health additions */
+/* Felixa Phantom additions */
 .skip{position:absolute;left:-9999px;top:8px;background:#212121;color:#fff;padding:10px 14px;border-radius:8px;z-index:60}.skip:focus{left:12px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .head-actions{display:flex;gap:10px;flex-wrap:wrap}.btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
@@ -30,7 +30,7 @@ body{font-size:18px}.panel p,.lead,.results-head p{font-size:18px;line-height:1.
 /* ---- Felixa look: cream page, orange accent, serif headings, step rail and setup panel ---- */
 body{background:var(--bg);color:var(--ink);font-size:17px}
 .ic{width:18px;height:18px;flex:none}
-.brand-mark{display:block;width:42px;height:42px;flex:none;border-radius:11px;background:#1f1a14 url(/static/felixa_logo.png) 50% 65.3%/160% no-repeat}
+.brand-mark{display:block;width:42px;height:42px;flex:none;border-radius:11px;background:#000 url(/static/felixa_logo.png) center/cover no-repeat}
 .brand-mark.big{width:96px;height:96px;border-radius:20px}
 .topbar{min-height:64px;padding:10px max(20px,calc((100vw - 1330px)/2));border-bottom:0;position:relative;background:var(--panel)}
 .topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#f6c453,#dc9114 55%,#c47c0c)}
@@ -601,7 +601,7 @@ a.family-tile.ft-good{border-top-color:var(--green)}a.family-tile.ft-warn{border
 body.app{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh;background:var(--bg);color:var(--ink)}
 .sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:26px 14px 20px;color:#fff;overflow:hidden;
   background:radial-gradient(130% 55% at 15% 105%,rgba(120,196,80,.42),transparent 62%),radial-gradient(90% 40% at 95% 80%,rgba(255,255,255,.05),transparent 60%),linear-gradient(180deg,#0c5033 0%,#08381f 55%,#062a18 100%)}
-.side-logo{display:block;text-align:center;margin:0 0 26px}.side-logo img{width:150px;height:auto;display:inline-block}
+.side-logo{display:block;text-align:center;margin:0 0 26px}.side-logo img{width:200px;height:auto;display:inline-block}
 .side-nav{display:grid;gap:6px}
 .side-link{display:flex;align-items:center;gap:16px;padding:13px 18px;border-radius:16px;color:#f1f6f2;font:650 17px/1.2 var(--sans,system-ui);background:none;border:0;cursor:pointer;text-align:left;width:100%}
 .side-link .ic{width:25px;height:25px;flex:none;stroke-width:1.7}
@@ -893,7 +893,7 @@ a.hcard{text-decoration:none;color:inherit;transition:transform .15s,box-shadow 
  body.menu-open .sidebar{transform:translateX(0);box-shadow:14px 0 40px rgba(0,0,0,.35)}
  .menu-scrim{position:fixed;inset:0;z-index:70;background:rgba(10,24,16,.45);opacity:0;pointer-events:none;transition:opacity .2s}
  body.menu-open .menu-scrim{display:block;opacity:1;pointer-events:auto}
- .side-logo{display:block;text-align:center;margin-bottom:10px}.side-logo img{width:130px;height:auto}
+ .side-logo{display:block;text-align:center;margin-bottom:10px}.side-logo img{width:170px;height:auto}
  .side-nav{display:flex;flex-direction:column;gap:4px;margin-top:8px}
  .side-link{flex-direction:row;gap:14px;padding:13px 16px;font-size:16px;font-weight:600;text-align:left;justify-content:flex-start;width:100%;border-radius:14px;white-space:nowrap}
  .side-link .ic{width:22px;height:22px}
@@ -935,7 +935,7 @@ a.hcard{text-decoration:none;color:inherit;transition:transform .15s,box-shadow 
 .an-rm summary.rm-x{padding:0}
 @media(max-width:900px){
  .sidebar{width:min(236px,72vw);padding:14px 10px}
- .side-logo{margin-bottom:4px}.side-logo img{width:96px}
+ .side-logo{margin-bottom:4px}.side-logo img{width:130px}
  .side-nav{gap:2px;margin-top:6px}
  .sidebar .side-link{padding:10px 12px;font-size:14.5px;gap:12px;border-radius:12px;justify-content:flex-start;text-align:left}
  .sidebar .side-link .ic{width:19px;height:19px}
@@ -1275,3 +1275,5 @@ svg.hr-over{width:100%;display:block;margin:0 auto}.hr-va svg.hr-over{max-height
 .scope{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:flex-start;padding:10px 16px;margin:0 0 12px;background:#fffdf8;border:1px solid #e6e2d4;border-radius:14px}
 .scope>div{display:flex;flex-direction:column;min-width:0}.scope small{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#6b7268}.scope strong{font-size:15px;font-weight:600;overflow-wrap:anywhere}.scope span{font-size:12px;color:#6b7268}
 @media(max-width:600px){.scope{gap:8px 18px;padding:9px 12px}.scope>div{flex:1 1 40%}}
+
+.welcome-logo{border-radius:20px}

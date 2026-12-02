@@ -1,6 +1,6 @@
-"""Felixa Community Health: web app.
+"""Felixa Phantom: web app.
 
-Upload or paste any communication. Felixa Community Health rates 13 observable communication signals, writes
+Upload or paste any communication. Felixa Phantom rates 13 observable communication signals, writes
 evidence-linked guidance, and runs Vibe Check: friendliness, sentiment, toxicity, flagged messages,
 trend and forecast. Everything runs on a local Ollama model; no cloud API or key is used.
 """
@@ -217,15 +217,15 @@ def login_page(error=False, wait=0):
         notice = 'Incorrect username or password. Please try again.'
     message = f'<p role="alert" style="color:#a32121">{notice}</p>' if notice else ''
     return HTMLResponse("""<!doctype html><html lang="en"><head><meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | Felixa Community Health</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | Felixa Phantom</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <style>body{margin:0;background:#fbf6ec;color:#2a2118;font:17px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}
     main{box-sizing:border-box;background:white;border-radius:20px;padding:40px;width:min(440px,92vw);box-shadow:0 12px 50px #7a481612;border-top:4px solid #F27435}
-    h1{font-size:24px;margin:0 0 8px}.logo{display:block;height:64px;width:auto;margin:0 0 18px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}p{line-height:1.5;color:#6a5b4b}label{display:block;margin:22px 0 8px}
+    h1{font-size:24px;margin:0 0 8px}.logo{display:block;width:200px;height:auto;margin:0 0 18px;border-radius:14px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}p{line-height:1.5;color:#6a5b4b}label{display:block;margin:22px 0 8px}
     input,button{box-sizing:border-box;width:100%;padding:13px;font:inherit;border-radius:8px;border:1px solid #d9c9b3}
     button{margin-top:26px;background:#a8420a;color:white;border:0;cursor:pointer;font-weight:650}input:focus{outline:2px solid #c2540f}
     #plain-http{background:#fff4e0;color:#6b4300;padding:12px 16px;border-radius:8px;font-size:15px}</style></head>
-    <body><main><img class="logo" src="/logo.png" alt="Felixa Community Health" width="179" height="64"><h1 class="sr">Sign in</h1><p>Sign in to your workplace.</p>
+    <body><main><img class="logo" src="/logo.png" alt="Felixa Phantom" width="200" height="133"><h1 class="sr">Sign in</h1><p>Sign in to your workplace.</p>
     <p id="plain-http" role="alert" hidden>Sign-in needs a secure connection. This page is open over plain http, so your browser would not keep
     your sign-in and you would land back here. Open the app over https, or on the computer that runs it at http://127.0.0.1 (same port).</p>""" + message + """
     <form method="post" action="/login"><label for="username">Username</label>
@@ -2035,7 +2035,7 @@ def report_pdf(aid: AnalysisId):
     ctx = report_context(aid, 'report')
     data = report_export.pdf(ctx, BASE_DIR)
     return StreamingResponse(io.BytesIO(data), media_type='application/pdf',
-                             headers={'Content-Disposition': f'attachment; filename="FelixaCommunityHealth_Report_{aid}.pdf"'})
+                             headers={'Content-Disposition': f'attachment; filename="FelixaPhantom_Report_{aid}.pdf"'})
 
 
 @app.get('/analysis/{aid}/flagged', response_class=HTMLResponse)
@@ -2065,7 +2065,7 @@ def export(aid: AnalysisId):
     out = io.StringIO()
     csv.writer(out).writerows(report.csv_rows(ctx))
     return StreamingResponse(io.BytesIO(out.getvalue().encode('utf-8-sig')), media_type='text/csv; charset=utf-8',
-                             headers={'Content-Disposition': f'attachment; filename="felixa_community_health_{aid}.csv"'})
+                             headers={'Content-Disposition': f'attachment; filename="felixa_phantom_{aid}.csv"'})
 
 
 @app.get('/health')

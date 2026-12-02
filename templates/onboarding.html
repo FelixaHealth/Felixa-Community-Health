@@ -1,10 +1,10 @@
-{% extends "base.html" %}{% from "_icons.html" import icon %}{% block title %}Felixa Community Health — Step {{ step }} of {{ last }}{% endblock %}
+{% extends "base.html" %}{% from "_icons.html" import icon %}{% block title %}Felixa Phantom — Step {{ step }} of {{ last }}{% endblock %}
 {% from "_fields.html" import choice, choice_grid, channel_grid, members_field, zone_field with context %}
 {% block content %}
 <div class="shell two">{% include "_rail.html" %}
 <section class="question-card">
 <div class="eyebrow">Step {{ step }} of {{ last }}</div>
-{% if step == 1 %}<div class="welcome"><img class="welcome-logo" src="/static/logo_stacked.png" alt="Felixa Community Health" width="120"><div><h2>Hi, welcome to Felixa Community Health</h2><p>Felixa reads how people in a community or team talk to each other and shows how healthy it feels. Start by telling us about your workplace.</p></div></div>{% endif %}
+{% if step == 1 %}<div class="welcome"><img class="welcome-logo" src="/static/logo_stacked.png" alt="Felixa Phantom" width="120"><div><h2>Hi, welcome to Felixa Phantom</h2><p>Felixa reads how people in a community or team talk to each other and shows how healthy it feels. Start by telling us about your workplace.</p></div></div>{% endif %}
 <form method="post">
 {% if step == 1 %}
 <h1>What kind of place is this?</h1><p class="lead">Pick the one that fits best. You can change it later.</p>
@@ -23,7 +23,7 @@
 <div class="bot-offer" id="discord-offer" {% if 'Discord' not in channels_on %}hidden{% endif %}><strong>Using Discord? Add the Vibe Check bot</strong>
 <p>The Vibe Check bot checks the mood of a Discord channel from inside Discord. Add it to your server with the button, choose the server in the window that opens, and the bot appears in your member list. This page stays open in this tab.</p>
 <p><a class="btn primary" href="{{ discord_url }}" target="_blank" rel="noopener noreferrer">{{ icon('link') }} Add the bot to my Discord server</a></p>
-<p class="small-note">It asks Discord for five permissions: view channels, read message history, send messages, embed links and attach files. You approve them on Discord's own page, and you can remove the bot at any time. The bot works inside Discord and does not send messages to Felixa Community Health. To see a channel in a Felixa Community Health report, export the channel and add the file in a new check.</p>
+<p class="small-note">It asks Discord for five permissions: view channels, read message history, send messages, embed links and attach files. You approve them on Discord's own page, and you can remove the bot at any time. The bot works inside Discord and does not send messages to Felixa Phantom. To see a channel in a Felixa Phantom report, export the channel and add the file in a new check.</p>
 <details><summary>How to export a Discord channel</summary><ol><li>Use a channel export tool such as DiscordChatExporter, or request your data package from Discord.</li><li>Choose CSV or JSON, or copy the messages as text.</li><li>Press New on your workplace page and drop the file in.</li></ol></details></div>
 {% elif step == 5 %}
 <h1>Who is asking?</h1><p class="lead">Your name and what you do, so the advice is written for the right person.</p>

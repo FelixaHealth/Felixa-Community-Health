@@ -8,6 +8,7 @@ import unittest
 
 import analysis
 import high_risk
+import safety_module
 from tests.test_app import AppCase
 
 CLOCK = re.compile(r'\b\d{1,2}:\d{2}\b')
@@ -46,6 +47,7 @@ class Story(AppCase):
         texts = [n['text'] for c in story['cards'] for n in c['nodes'] if not n.get('run')]
         self.assertEqual(len(texts), len(set(texts)), texts)
 
+    @unittest.skipUnless(safety_module.AVAILABLE, 'the High Risk page needs the FBSI engine files (see fbsi/README.md)')
     def test_incognito_leaves_no_clock_time_on_the_high_risk_page(self):
         hot = {'Aggressive': 3, 'Rude': 3}
         rows = [(i * 3, f'calm {i}', {'Polite': 2}) for i in range(10)] + [(40, 'You never listen', hot), (42, 'You are useless', hot), (50, 'Let us take a break', {'Empathetic': 3})]
@@ -56,6 +58,7 @@ class Story(AppCase):
             body = page.text[page.text.index('class="hr-sw"'):page.text.index('class="hr-foot"')]
             self.assertIsNone(CLOCK.search(re.sub(r'<(?:script|style)\b.*?</(?:script|style)>', '', body, flags=re.S)), (q, CLOCK.search(body)))
 
+    @unittest.skipUnless(safety_module.AVAILABLE, 'the High Risk page needs the FBSI engine files (see fbsi/README.md)')
     def test_with_incognito_off_the_times_show(self):
         hot = {'Aggressive': 3, 'Rude': 3}
         rows = [(i * 3, f'calm {i}', {'Polite': 2}) for i in range(10)] + [(40, 'You never listen', hot), (42, 'You are useless', hot)]

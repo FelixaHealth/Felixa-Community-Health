@@ -325,7 +325,7 @@ def same_markup(html) -> str:
 
 
 NEXT_PARTS = ('Your questions answered', 'Summary and guidance', 'Measured behaviour', 'Vibe Check', 'Evidence and how this report works')
-FOOTER = re.compile(r'^Felixa Community Health \| \d{4}-\d{2}-\d{2}(?: Model-rated wording\. Not a verdict on people\.)? \d+ ')     # what every page opens with in the text
+FOOTER = re.compile(r'^Felixa Phantom \| \d{4}-\d{2}-\d{2}(?: Model-rated wording\. Not a verdict on people\.)? \d+ ')     # what every page opens with in the text
 
 
 def pdf_pages(data) -> list:

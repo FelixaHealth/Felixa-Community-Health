@@ -15,7 +15,7 @@ from pathlib import Path
 
 import config
 
-REPO = os.getenv('FELIXA_UPDATE_REPO', 'FelixaHealth/Felixa-Community-Health')
+REPO = os.getenv('FELIXA_UPDATE_REPO', 'FelixaHealth/Felixa-Phantom')
 API = os.getenv('FELIXA_UPDATE_API', f'https://api.github.com/repos/{REPO}/commits/main')
 ZIP = os.getenv('FELIXA_UPDATE_ZIP', f'https://github.com/{REPO}/archive/refs/heads/main.zip')
 KEEP = ('felixa.db', 'uploads', '.env', '.git', '__pycache__')

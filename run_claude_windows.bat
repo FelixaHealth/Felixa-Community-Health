@@ -1,5 +1,5 @@
 @echo off
-rem Starts Felixa Community Health using YOUR Claude login (Claude Code). No API key and no Ollama are needed.
+rem Starts Felixa Phantom using YOUR Claude login (Claude Code). No API key and no Ollama are needed.
 cd /d %~dp0
 where claude >nul 2>nul
 if errorlevel 1 (
@@ -26,7 +26,7 @@ set FELIXA_NO_LOCAL_MODEL=1
 set ANTHROPIC_API_KEY=
 set FELIXA_ANTHROPIC_API_KEY=
 for /f %%p in ('python pick_port.py') do set PORT=%%p
-echo Starting Felixa Community Health at http://127.0.0.1:%PORT%
+echo Starting Felixa Phantom at http://127.0.0.1:%PORT%
 echo Open that address in your browser. Press Control+C here to stop the app.
 start "" http://127.0.0.1:%PORT%
 python app.py

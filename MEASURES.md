@@ -1,6 +1,6 @@
 # Measures over time, alerts and badges
 
-Felixa Community Health already rates every message on 13 tones (0 to 3) and runs Vibe Check. This adds, on top of those same ratings and with no extra model calls:
+Felixa Phantom already rates every message on 13 tones (0 to 3) and runs Vibe Check. This adds, on top of those same ratings and with no extra model calls:
 
 1. **Four measures that follow the conversation**: Escalation, Conflict, Empathy and Passive-aggressive, plus a 0 to 100 **health score**.
 2. **Alerts**: short, plain heads-ups with a kind next step for each. Good news is listed too.

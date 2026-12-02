@@ -9,7 +9,7 @@
 {% set path = request.url.path %}
 <div class="menu-scrim no-print" data-menu-close></div>
 <aside class="sidebar no-print" id="side" aria-label="Main">
-<a class="side-logo" href="/"><img src="/static/logo_side.png" alt="Felixa Community Health" width="150" height="144"></a>
+<a class="side-logo" href="/"><img src="/static/logo_side.png" alt="Felixa Phantom" width="200" height="133"></a>
 <nav class="side-nav" aria-label="Site">
 <a class="side-link{% if path == '/' and not request.query_params.get('w') %} on{% endif %}" href="/"{% if path == '/' and not request.query_params.get('w') %} aria-current="page"{% endif %}>{{ icon('home') }}<span>Overview</span></a>
 <a class="side-link{% if cur and (path.endswith('/workspace') or '/step/' in path) or path == '/new' %} on{% endif %}" href="{{ '/analysis/%d/workspace'|format(cur.id) if cur else '/new' }}">{{ icon('building') }}<span>Workplace</span></a>
@@ -43,7 +43,7 @@
 <div class="help-head"><h2 id="help-title">How to read this</h2><button class="icon-btn" type="button" data-help-close aria-label="Close">{{ icon('close') }}</button></div>
 <div class="help-body">
 <h3>What it does</h3>
-<p>Felixa Community Health reads how people in a community or team talk to each other and shows how healthy the conversation feels. You describe your workplace once, then run a new check whenever you have new messages.</p>
+<p>Felixa Phantom reads how people in a community or team talk to each other and shows how healthy the conversation feels. You describe your workplace once, then run a new check whenever you have new messages.</p>
 <h3>What you see</h3>
 <p>Each message is scored from 0 to 3 for 13 tones, such as polite, encouraging, sarcastic or rude. Vibe Check adds an overall friendliness score out of 10, quotes the messages that need attention, and shows whether the mood is rising or falling over time. It also follows four measures through the conversation (escalation, conflict, empathy and passive-aggressive wording), lists alerts with a kind next step, and shows badges when the messages clearly show something good, such as courtesy or care.</p>
 <h3>Where your messages go</h3>

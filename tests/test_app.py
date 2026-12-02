@@ -1,4 +1,4 @@
-"""End-to-end and unit tests for the Felixa Community Health web app. Run with:
+"""End-to-end and unit tests for the Felixa Phantom web app. Run with:
 
     python3 -m unittest discover -s tests -v          (needs requirements-dev.txt installed)
 
@@ -607,7 +607,7 @@ class Journey(AppCase):
     def test_the_workspace_says_where_messages_are_kept_and_what_a_delete_leaves(self):
         aid = self.with_chat()
         page = self.client.get(f'/analysis/{aid}/workspace').text
-        self.assertIn('Your messages are kept in the database on the machine that runs Felixa Community Health until you delete them. '
+        self.assertIn('Your messages are kept in the database on the machine that runs Felixa Phantom until you delete them. '
                       'An uploaded file itself is discarded once it has been read.', page)
         confirm = page[page.index('<details class="clear-confirm"'):]
         confirm = confirm[:confirm.index('</details>')]
@@ -673,7 +673,7 @@ class Journey(AppCase):
             self.assertEqual(self.client.get(f'/analysis/{aid}/check/{step}').status_code, 200, step)
         self.assertEqual(self.client.get(f'/analysis/{aid}/check/7').status_code, 404)
         self.assertEqual(self.client.get('/').status_code, 200)
-        self.assertEqual(self.client.get('/health').json()['product'], 'Felixa Community Health')
+        self.assertEqual(self.client.get('/health').json()['product'], 'Felixa Phantom')
 
 
 # ======================================================================================
@@ -4006,7 +4006,7 @@ class Workplaces(AppCase):
         url = 'https://discord.com/oauth2/authorize?client_id=1475337312303841401&amp;permissions=117760&amp;integration_type=0&amp;scope=bot+applications.commands'
         self.assertIn(f'<a class="btn primary" href="{url}" target="_blank" rel="noopener noreferrer">', offer)    # a new tab: this page stays open
         self.assertEqual(offer.count('href="http'), 1)                                          # the one link, and nothing else leaves the app
-        for needle in ('Add the Vibe Check bot', 'five permissions', 'view channels', 'read message history', 'does not send messages to Felixa Community Health',
+        for needle in ('Add the Vibe Check bot', 'five permissions', 'view channels', 'read message history', 'does not send messages to Felixa Phantom',
                        'export the channel and add the file', 'DiscordChatExporter'):
             self.assertIn(needle, offer)
         self.assertEqual(self.app.workplace.DISCORD_BOT_URL.count('permissions=117760'), 1)
@@ -4793,15 +4793,17 @@ class Workplaces(AppCase):
         self.assertNotIn("'unsafe-inline'", csp.split('style-src')[0])
         self.assertEqual(self.client.get(f'/analysis/{self.with_chat()}/report').status_code, 303)           # no report yet: nothing else to check here
 
-    def test_the_logo_names_the_product_and_has_no_background(self):
+    def test_the_logo_names_the_product(self):
         from PIL import Image
         page = self.client.get('/').text
         self.assertIn('src="/static/logo_side.png"', page)
-        self.assertIn('alt="Felixa Community Health"', page)
-        for name in ('logo_stacked.png', 'logo_wide.png'):
-            image = Image.open(self.app.BASE_DIR / 'static' / name).convert('RGBA')
-            self.assertEqual(image.getpixel((0, 0))[3], 0, name)                                         # the corner is transparent
-            self.assertEqual(image.getpixel((image.width - 1, image.height - 1))[3], 0, name)
+        self.assertIn('alt="Felixa Phantom"', page)
+        side = Image.open(self.app.BASE_DIR / 'static' / 'logo_side.png').convert('RGBA')
+        self.assertEqual(side.getpixel((0, 0))[3], 0, 'the side-menu logo has no background: its corner is transparent')
+        for name in ('logo_stacked.png', 'logo_wide.png'):                                           # for light pages: the picture on its own black
+            image = Image.open(self.app.BASE_DIR / 'static' / name).convert('RGB')
+            self.assertLess(sum(image.getpixel((0, 0))), 30, name)
+            self.assertLess(sum(image.getpixel((image.width - 1, image.height - 1))), 30, name)
         self.assertEqual(self.client.get('/static/logo_wide.png').status_code, 200)
         self.assertNotIn('Not validated', page)
 

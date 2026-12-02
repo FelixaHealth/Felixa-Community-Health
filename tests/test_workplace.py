@@ -194,7 +194,7 @@ class Pages(unittest.TestCase):
         host, lines = linkfetch.fetch_lines('https://forum.example/thread/1?page=2', opener=lambda scheme, h, port: conn)
         self.assertEqual(host, 'forum.example')
         self.assertEqual(conn.sent[:2], ('GET', '/thread/1?page=2'))
-        self.assertIn('FelixaCommunityHealth', conn.sent[2]['User-Agent'])
+        self.assertIn('FelixaPhantom', conn.sent[2]['User-Agent'])
         self.assertTrue(conn.closed)
         self.assertGreaterEqual(len(lines), 3)
 

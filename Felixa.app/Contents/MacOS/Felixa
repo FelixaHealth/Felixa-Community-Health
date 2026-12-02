@@ -1,5 +1,5 @@
 #!/bin/bash
-# Felixa Community Health: starts the app in the background and opens it in your browser. No Terminal window.
+# Felixa Phantom: starts the app in the background and opens it in your browser. No Terminal window.
 # Opening it again while the app runs just opens the browser. "Stop Felixa" stops it.
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 STATE="$HOME/Library/Application Support/Felixa"
@@ -17,11 +17,11 @@ for d in /Library/Frameworks/Python.framework/Versions/*/bin; do [ -d "$d" ] && 
 export PATH="$HOME/.local/bin:$PY_BINS/opt/homebrew/bin:/usr/local/bin:$PATH"
 
 browse() { [ -n "$FELIXA_NO_BROWSER" ] || open "$1"; }      # "Felixa Always On" starts the app at login without opening a window
-notify() { command -v osascript >/dev/null 2>&1 && osascript -e "display notification \"$1\" with title \"Felixa\"" >/dev/null 2>&1; echo "$(date '+%F %T') $1" >>"$LOG"; }
+notify() { command -v osascript >/dev/null 2>&1 && osascript -e "display notification \"$1\" with title \"Felixa Phantom\"" >/dev/null 2>&1; echo "$(date '+%F %T') $1" >>"$LOG"; }
 stop_with() {
   echo "$(date '+%F %T') STOPPED: $1" >>"$LOG"
   LAST="$(tail -n 4 "$LOG" 2>/dev/null | tr -d '"\\' | cut -c1-160 | tr '\n' ' ')"
-  command -v osascript >/dev/null 2>&1 && osascript -e "display dialog \"$1\" & return & return & \"$LAST\" & return & return & \"Details: $LOG\" buttons {\"OK\"} default button 1 with icon caution with title \"Felixa\"" >/dev/null 2>&1
+  command -v osascript >/dev/null 2>&1 && osascript -e "display dialog \"$1\" & return & return & \"$LAST\" & return & return & \"Details: $LOG\" buttons {\"OK\"} default button 1 with icon caution with title \"Felixa Phantom\"" >/dev/null 2>&1
   exit 1
 }
 
@@ -29,7 +29,7 @@ stop_with() {
 # a folder that is moved or deleted would take the app with it. So the first time, Felixa copies itself into its own folder and runs from there; the update
 # below keeps that copy current. The folder you downloaded is only used to get started.
 APP_HOME="$STATE/app"
-BOOT_ZIP="${FELIXA_UPDATE_ZIP:-https://github.com/FelixaHealth/Felixa-Community-Health/archive/refs/heads/main.zip}"
+BOOT_ZIP="${FELIXA_UPDATE_ZIP:-https://github.com/FelixaHealth/Felixa-Phantom/archive/refs/heads/main.zip}"
 if [ -z "$FELIXA_BOOTSTRAPPED" ] && [ "$ROOT" != "$APP_HOME" ]; then
   if [ ! -f "$APP_HOME/.installed" ]; then
     notify "Installing Felixa. This takes a moment."
@@ -53,8 +53,8 @@ fi
 
 # Update: every time Felixa is opened it checks GitHub for a newer version of itself and, if there is one, installs it (your workplaces and messages are kept
 # elsewhere and are not touched), restarts the app if it was running, and carries on. No internet or no change: nothing happens.
-UPDATE_API="${FELIXA_UPDATE_API:-https://api.github.com/repos/FelixaHealth/Felixa-Community-Health/commits/main}"
-UPDATE_ZIP="${FELIXA_UPDATE_ZIP:-https://github.com/FelixaHealth/Felixa-Community-Health/archive/refs/heads/main.zip}"
+UPDATE_API="${FELIXA_UPDATE_API:-https://api.github.com/repos/FelixaHealth/Felixa-Phantom/commits/main}"
+UPDATE_ZIP="${FELIXA_UPDATE_ZIP:-https://github.com/FelixaHealth/Felixa-Phantom/archive/refs/heads/main.zip}"
 if [ -z "$FELIXA_NO_UPDATE" ] && [ -z "$FELIXA_UPDATED" ] && [ -w "$ROOT" ]; then
   REMOTE="$(curl -fsS --max-time 8 -H 'Accept: application/vnd.github.sha' "$UPDATE_API" 2>/dev/null | tr -dc 'a-f0-9')"
   if [ ${#REMOTE} -ge 7 ] && [ "$REMOTE" != "$(cat "$STATE/version" 2>/dev/null)" ]; then
@@ -94,7 +94,7 @@ if [ -f "$STATE/port" ] && curl -fs "http://127.0.0.1:$(cat "$STATE/port")/healt
   exit 0
 fi
 
-cd "$ROOT" || stop_with "The Felixa folder was not found. Keep Felixa.app inside the Felixa-Community-Health folder."
+cd "$ROOT" || stop_with "The Felixa folder was not found. Keep Felixa.app inside the Felixa-Phantom folder."
 
 # On an Apple-silicon Mac a double-clicked app can run in Intel mode (Rosetta) while the packages it installs are for Apple silicon: run Python in the Mac's own mode.
 RUN=""

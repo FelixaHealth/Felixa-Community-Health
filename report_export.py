@@ -1,4 +1,4 @@
-"""Felixa Community Health branded PDF report: alerts, badges and measures over time (measures_export.py), summary and guidance, measured behaviour,
+"""Felixa Phantom branded PDF report: alerts, badges and measures over time (measures_export.py), summary and guidance, measured behaviour,
 Vibe Check, method. Every page after the cover carries the footer note FOOTER_NOTE."""
 import io
 import os
@@ -164,7 +164,7 @@ def pdf(ctx, base: Path) -> bytes:
         im = Image(str(logo), width=75, height=75 * ih / iw)
         im.hAlign = 'LEFT'
         story.append(im)
-    story += [Spacer(1, 24), p('FELIXA COMMUNITY HEALTH', 'BeiSub'), p(a['person_name'] or 'Untitled analysis', 'BeiTitle')]
+    story += [Spacer(1, 24), p('FELIXA PHANTOM', 'BeiSub'), p(a['person_name'] or 'Untitled analysis', 'BeiTitle')]
     if ctx['facts']:
         story.append(p(' | '.join(ctx['facts'])))
     if a['user_name']:
@@ -253,11 +253,11 @@ def pdf(ctx, base: Path) -> bytes:
         canvas.line(54, 45, 558, 45)
         canvas.setFont('Helvetica', 8)
         canvas.setFillColor(colors.HexColor('#555555'))
-        canvas.drawString(54, 32, f'Felixa Community Health | {ctx["generated"]}')
+        canvas.drawString(54, 32, f'Felixa Phantom | {ctx["generated"]}')
         if doc.page > 1:
             canvas.drawCentredString(306, 32, pdf_safe(FOOTER_NOTE))       # every page after the cover says the wording was rated by a model
         canvas.drawRightString(558, 32, str(doc.page))
 
     SimpleDocTemplate(out, pagesize=(612, 792), rightMargin=54, leftMargin=54, topMargin=54, bottomMargin=60,
-                      title=pdf_safe('Felixa Community Health | ' + (a['person_name'] or 'Report')), author='Felixa Community Health').build(story, onFirstPage=furniture, onLaterPages=furniture)
+                      title=pdf_safe('Felixa Phantom | ' + (a['person_name'] or 'Report')), author='Felixa Phantom').build(story, onFirstPage=furniture, onLaterPages=furniture)
     return out.getvalue()

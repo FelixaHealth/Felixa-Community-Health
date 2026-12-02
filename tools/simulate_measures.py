@@ -230,7 +230,7 @@ def markdown_block(label, cases, results, sizes, reps) -> list:
 def report(results, cases, sizes, reps, sensitivity, seed, as_markdown) -> str:
     out = []
     if not as_markdown:
-        out += ['Felixa Community Health: simulation of Measures over time',
+        out += ['Felixa Phantom: simulation of Measures over time',
                 f'Made-up rating tables, sensitivity {sensitivity}, {reps} run{"" if reps == 1 else "s"} per case and size, seed {seed}. '
                 'Each cell is the share of runs, in percent.', '']
     for title, label, names in BLOCKS:

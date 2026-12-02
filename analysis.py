@@ -289,7 +289,7 @@ def stored_guidance(a) -> dict:
 # The fifth covers Measures over time, alerts and badges in short plain sentences: at most 8 sentences of at most 16 words, and none of the words that
 # section keeps off a page (FAS, stretch, episode, baseline, peak, toxic, standard error). Its rules and its wording live in measures.py; MEASURES.md lists them.
 HOW_IT_WORKS = [
-    ('What it looks at', 'Felixa Community Health reads the messages you added, one by one. It looks at the words people used, never at who they are.'),
+    ('What it looks at', 'Felixa Phantom reads the messages you added, one by one. It looks at the words people used, never at who they are.'),
     ('The 13 tone signals', 'A language model gives each message a score from 0 to 3 for 13 tones, such as polite, encouraging, sarcastic or rude. '
      '0 means the tone is absent and 3 means it is strong. The FAS number for a tone shows how strong it is across all the messages, out of 100. '
      'The detection rate shows how many messages contain the tone at all.'),

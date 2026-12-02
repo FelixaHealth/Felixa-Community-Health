@@ -1,4 +1,4 @@
-"""A stand-in for Ollama, for tests and for trying Felixa Community Health without a model.
+"""A stand-in for Ollama, for tests and for trying Felixa Phantom without a model.
 
     python3 tests/fake_ollama.py --port 11434 --model qwen2.5:7b
 

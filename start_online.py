@@ -1,4 +1,4 @@
-"""Start the private model server and the Felixa Community Health web app; download the model on first launch.
+"""Start the private model server and the Felixa Phantom web app; download the model on first launch.
 
 With FELIXA_NO_LOCAL_MODEL=1 only the web app starts: no model server, no download, a much smaller machine. Claude (through FELIXA_ANTHROPIC_API_KEY)
 is then the only engine, so the launcher refuses to start without that key."""

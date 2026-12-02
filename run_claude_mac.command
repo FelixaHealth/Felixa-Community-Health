@@ -1,5 +1,5 @@
 #!/bin/bash
-# Starts Felixa Community Health on this Mac using YOUR Claude login (Claude Code). No API key and no Ollama are needed.
+# Starts Felixa Phantom on this Mac using YOUR Claude login (Claude Code). No API key and no Ollama are needed.
 cd "$(dirname "$0")"
 
 fail() {
@@ -37,7 +37,7 @@ unset ANTHROPIC_API_KEY FELIXA_ANTHROPIC_API_KEY
 PORT=$(python pick_port.py) || fail "No free port was found."
 export PORT
 echo
-echo "Starting Felixa Community Health at http://127.0.0.1:$PORT"
+echo "Starting Felixa Phantom at http://127.0.0.1:$PORT"
 echo "Your browser opens in a few seconds. Press Control+C in this window to stop the app."
 (sleep 4; open "http://127.0.0.1:$PORT") &
 python app.py
