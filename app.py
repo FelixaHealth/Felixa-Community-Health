@@ -215,22 +215,30 @@ def login_page(error=False, wait=0):
         notice = f'Too many incorrect attempts. Please try again in {wait} second{"" if wait == 1 else "s"}.'
     elif error:
         notice = 'Incorrect username or password. Please try again.'
-    message = f'<p role="alert" style="color:#a32121">{notice}</p>' if notice else ''
+    message = f'<p role="alert">{notice}</p>' if notice else ''
     return HTMLResponse("""<!doctype html><html lang="en"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | Felixa Phantom</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <style>body{margin:0;background:#fbf6ec;color:#2a2118;font:17px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}
-    main{box-sizing:border-box;background:white;border-radius:20px;padding:40px;width:min(440px,92vw);box-shadow:0 12px 50px #7a481612;border-top:4px solid #F27435}
-    h1{font-size:24px;margin:0 0 8px}.logo{display:block;width:200px;height:auto;margin:0 0 18px;border-radius:14px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}p{line-height:1.5;color:#6a5b4b}label{display:block;margin:22px 0 8px}
-    input,button{box-sizing:border-box;width:100%;padding:13px;font:inherit;border-radius:8px;border:1px solid #d9c9b3}
-    button{margin-top:26px;background:#a8420a;color:white;border:0;cursor:pointer;font-weight:650}input:focus{outline:2px solid #c2540f}
-    #plain-http{background:#fff4e0;color:#6b4300;padding:12px 16px;border-radius:8px;font-size:15px}</style></head>
-    <body><main><img class="logo" src="/logo.png" alt="Felixa Phantom" width="200" height="133"><h1 class="sr">Sign in</h1><p>Sign in to your workplace.</p>
+    <style>body{margin:0;color:#fff;font:17px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;
+    background:linear-gradient(115deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.16) 40%,rgba(255,255,255,0) 52%),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,rgba(0,0,0,.04) 1px 3px),linear-gradient(180deg,#2c8a5f 0%,#126140 26%,#0a432b 55%,#0d5638 78%,#05301e 100%)}
+    main{box-sizing:border-box;padding:24px;width:min(380px,92vw);text-align:center}
+    .logo{display:block;width:min(300px,76vw);height:auto;margin:0 auto 6px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+    .tag{margin:0 0 20px;font-size:15px;color:#e6efe8;text-wrap:balance}form{text-align:left}
+    input[type=text],input[type=password]{box-sizing:border-box;width:100%;padding:13px 15px;margin:0 0 10px;font:inherit;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.28);color:#fff}
+    input::placeholder{color:rgba(255,255,255,.6)}input:focus{outline:2px solid #fbe9a6}
+    .keep{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 2px 14px}.keep input{width:18px;height:18px;margin:0;accent-color:#e8c14e}
+    button{box-sizing:border-box;width:100%;padding:13px;font:700 17px system-ui,sans-serif;border-radius:12px;cursor:pointer;color:#2a1d03;border:1px solid #9a7008;
+    background:linear-gradient(180deg,#fbe9a6 0%,#e8c14e 38%,#b8860b 52%,#e9c65c 78%,#f7e29a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 12px rgba(0,0,0,.35)}
+    [role=alert]{background:rgba(0,0,0,.3);color:#ffe3a0;padding:10px 14px;border-radius:10px;font-size:15px;margin:0 0 12px}
+    #plain-http{background:rgba(0,0,0,.3);color:#ffe3a0;padding:12px 16px;border-radius:10px;font-size:15px;text-align:left}</style></head>
+    <body><main><img class="logo" src="/logo-side.png" alt="Felixa Phantom" width="300" height="231"><h1 class="sr">Sign in</h1>
+    <p class="tag">Felixa Phantom monitors your community to keep people safe online.</p>
     <p id="plain-http" role="alert" hidden>Sign-in needs a secure connection. This page is open over plain http, so your browser would not keep
     your sign-in and you would land back here. Open the app over https, or on the computer that runs it at http://127.0.0.1 (same port).</p>""" + message + """
-    <form method="post" action="/login"><label for="username">Username</label>
-    <input id="username" name="username" autocomplete="username" required autofocus>
-    <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+    <form method="post" action="/login"><label class="sr" for="username">Username</label>
+    <input id="username" name="username" type="text" placeholder="Username" autocomplete="username" required autofocus>
+    <label class="sr" for="password">Password</label><input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <label class="keep"><input type="checkbox" name="keep" value="1" checked> Keep me signed in</label>
     <button type="submit">Sign in</button></form></main>
     <script>""" + LOGIN_SCRIPT + """</script></body></html>""",
                         status_code=429 if wait else 401 if error else 200, headers={'Retry-After': str(wait)} if wait else None)
@@ -242,7 +250,7 @@ def login_get():
 
 
 @app.post('/login')
-def login_post(request: Request, username: str = Form(''), password: str = Form('')):
+def login_post(request: Request, username: str = Form(''), password: str = Form(''), keep: str = Form('')):
     try:
         signed_in = sign_in.attempt(client_of(request), username, password)
     except Throttled as slow:
@@ -250,7 +258,7 @@ def login_post(request: Request, username: str = Form(''), password: str = Form(
     if not signed_in:
         return login_page(error=True)
     response = RedirectResponse('/', status_code=303)
-    response.set_cookie(SESSION_COOKIE, sign_in.start_session(), max_age=session_seconds(), secure=True, httponly=True, samesite='strict', path='/')
+    response.set_cookie(SESSION_COOKIE, sign_in.start_session(), max_age=session_seconds() if keep else None, secure=True, httponly=True, samesite='strict', path='/')
     return response
 
 
@@ -395,7 +403,7 @@ class BodyLimit:
 app.add_middleware(BodyLimit)
 
 
-PUBLIC_ICONS = {'/favicon.ico': 'favicon.ico', '/favicon.svg': 'favicon.svg', '/apple-touch-icon.png': 'apple-touch-icon.png', '/logo.png': 'logo_wide.png',
+PUBLIC_ICONS = {'/favicon.ico': 'favicon.ico', '/favicon.svg': 'favicon.svg', '/apple-touch-icon.png': 'apple-touch-icon.png', '/logo.png': 'logo_wide.png', '/logo-side.png': 'logo_side.png',
                 '/icon-192.png': 'icon-192.png', '/icon-512.png': 'icon-512.png', '/manifest.webmanifest': 'manifest.webmanifest',
                 '/icon-maskable-192.png': 'icon-maskable-192.png', '/icon-maskable-512.png': 'icon-maskable-512.png', '/sw.js': 'sw.js'}
 

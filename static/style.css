@@ -1316,3 +1316,26 @@ html.wl-on,html.wl-on body{overflow:hidden}
 @media print{#welcome{display:none!important}html.wl-on,html.wl-on body{overflow:visible}}
 
 [data-install][hidden]{display:none!important}
+
+/* ======== Metallic look: polished gold, polished green, warm bright silver ======== */
+:root{--gold:#d9a82a;--gold-hi:#fbe9a6;--gold-lo:#a9780a;--orange:#c9972a;--hi:#c9972a;--yellow:#c9972a;--accent:#8a6208;--orange-hi:#fbe9a6;
+  --metal-gold:linear-gradient(180deg,#fbe9a6 0%,#e8c14e 38%,#b8860b 52%,#e9c65c 78%,#f7e29a 100%);
+  --metal-gold-edge:#9a7008;--metal-gold-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(120,80,0,.35),0 4px 12px rgba(120,85,0,.32);
+  --metal-green:linear-gradient(115deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.17) 40%,rgba(255,255,255,0) 52%),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,rgba(0,0,0,.04) 1px 3px),linear-gradient(180deg,#2c8a5f 0%,#126140 26%,#0a432b 55%,#0d5638 78%,#05301e 100%);
+  --metal-silver:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55) 44%,rgba(255,255,255,0) 58%),repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,rgba(120,105,85,.05) 1px 3px),linear-gradient(180deg,#f1ece4 0%,#d9d3c9 55%,#e6e0d6 100%)}
+.side-link.on,.btn.primary,.tab.on,.help-fab,.dz-icon,.rail-item.on b,.btn.primary:hover{background:var(--metal-gold)!important;color:#2a1d03!important;border:1px solid var(--metal-gold-edge)!important;box-shadow:var(--metal-gold-shadow)!important;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.side-link.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 8px 18px rgba(0,0,0,.35)!important}
+.topbar::after{background:linear-gradient(90deg,#a9780a,#fbe9a6 30%,#d9a82a 55%,#fbe9a6 80%,#a9780a)}
+.run-bar span{background:linear-gradient(180deg,#fbe9a6,#d9a82a 50%,#a9780a)}
+.welcome,.new-panel{background:linear-gradient(180deg,#fbf3d4,#f1e2ae)!important;border-bottom-color:#b8860b}
+.sidebar{background:var(--metal-green)}
+@media screen{html:not([data-theme="dark"]) body{background:var(--metal-silver);background-attachment:fixed}}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) body{background:none}}
+.d-arc{stroke:#c9972a}.d-track{stroke:#efe3bd}
+.module.tone-warn .sp-line{stroke:#b8860b}.module.tone-warn .sp-area{fill:rgba(201,151,42,.2)}.al .si{color:#b8860b}
+.seg button[aria-pressed="true"]{background:var(--metal-gold)!important;color:#2a1d03!important;border-color:var(--metal-gold-edge)!important}
+/* welcome screen on the polished green */
+#welcome{background:var(--metal-green)!important;color:#fff}
+.wl-p{color:#e6efe8}.wl-orbit i{background:#fbe9a6}.wl-x{color:#fbe9a6}
+.wl-start{background:var(--metal-gold)!important;color:#2a1d03!important;border:1px solid var(--metal-gold-edge)!important;box-shadow:var(--metal-gold-shadow)!important;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.side-link.sub.on{background:rgba(251,233,166,.16)!important;color:#fbe9a6!important;border:0!important;box-shadow:inset 3px 0 0 #e8c14e!important;text-shadow:none;border-radius:10px}

@@ -36,41 +36,45 @@ def around(im, box, aspect, margin):
 
 
 def key_black(im, size, text_from=None):
-    """The picture with the black around it taken out as transparency, for the dark side menu.
-    Above `text_from` (the frog) only the black that touches the edge goes, so the dark parts of the frog (its eyes) stay solid; from there down (the name) every dark pixel goes, which also
-    clears the inside of the letters. The edge is feathered by a pixel."""
+    """The picture with the black (and the dim glow) around it taken out as transparency, for the dark side menu.
+    Above `text_from` (the frog) only the dim pixels that touch the edge go, so the dark parts of the frog (its pupils) stay solid; from there down (the name) every dark pixel goes, which also
+    clears the inside of the letters. Where the outside goes, brightness becomes opacity and the colour is made full strength again (the glow then sits on the green as light, not as a dark smudge)."""
     from collections import deque
-    from PIL import ImageFilter
+    import numpy as np
     im = im.convert('RGB')
     w, h = im.size
     px = im.load()
-    dark = lambda x, y: max(px[x, y]) < 34                        # noqa: E731
     cut = h if text_from is None else text_from
+    LOW, HIGH = 150, 40
+    dim = lambda x, y: max(px[x, y]) < LOW                          # noqa: E731
     gone = bytearray(w * h)
     queue = deque()
     for x in range(w):
         for y in (0, cut - 1):
-            if dark(x, y) and not gone[y * w + x]:
+            if dim(x, y) and not gone[y * w + x]:
                 gone[y * w + x] = 1; queue.append((x, y))
     for y in range(cut):
         for x in (0, w - 1):
-            if dark(x, y) and not gone[y * w + x]:
+            if dim(x, y) and not gone[y * w + x]:
                 gone[y * w + x] = 1; queue.append((x, y))
     while queue:
         x, y = queue.popleft()
         for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-            if 0 <= nx < w and 0 <= ny < cut and not gone[ny * w + nx] and dark(nx, ny):
+            if 0 <= nx < w and 0 <= ny < cut and not gone[ny * w + nx] and dim(nx, ny):
                 gone[ny * w + nx] = 1; queue.append((nx, ny))
-    alpha = Image.new('L', (w, h), 255)
-    ap = alpha.load()
-    for y in range(h):
-        for x in range(w):
-            if y >= cut:
-                ap[x, y] = min(255, max(px[x, y]) * 6) if max(px[x, y]) < 42 else 255      # the name: dark goes, a soft edge in between
-            elif gone[y * w + x]:
-                ap[x, y] = 0
-    alpha = alpha.filter(ImageFilter.GaussianBlur(0.9))
-    out = im.convert('RGBA')
+    rgb = np.asarray(im).astype(np.float32)
+    m = rgb.max(axis=2)
+    region = np.frombuffer(bytes(gone), dtype=np.uint8).reshape(h, w).astype(bool)
+    region[cut:, :] = (m[cut:, :] < LOW)                            # the name: every dim pixel
+    a = np.ones((h, w), np.float32)
+    ramp = np.clip((m - 10) / float(HIGH + 70), 0, 1) ** 0.9        # nothing under 10, full from about 120
+    a[region] = ramp[region]
+    out_rgb = rgb.copy()
+    safe = np.maximum(a, 1 / 255)[..., None]
+    out_rgb[region] = np.minimum(255, rgb[region] / safe[region])
+    from PIL import ImageFilter
+    alpha = Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6))
+    out = Image.fromarray(out_rgb.astype(np.uint8)).convert('RGBA')
     out.putalpha(alpha)
     return out.resize(size, Image.LANCZOS)
 

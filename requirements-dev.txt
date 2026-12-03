@@ -1,2 +1,3 @@
 -r requirements.txt
 httpx>=0.27          # FastAPI's TestClient
+numpy>=1.26         # tools/make_logo_assets.py

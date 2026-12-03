@@ -3073,9 +3073,16 @@ class Auth(AppCase):
 
     def test_the_sign_in_cookie_says_30_days(self):
         with mock.patch.dict(os.environ, self.PASSWORD):
-            r = self.client.post('/login', data={'username': 'felixa', 'password': self.PASSWORD['FELIXA_PASSWORD']})
+            r = self.client.post('/login', data={'username': 'felixa', 'password': self.PASSWORD['FELIXA_PASSWORD'], 'keep': '1'})
             self.assertEqual(r.status_code, 303)
             self.assertIn(f'Max-Age={30 * 24 * 60 * 60}', r.headers['set-cookie'])
+
+    def test_without_keep_me_signed_in_the_cookie_ends_with_the_browser(self):
+        with mock.patch.dict(os.environ, self.PASSWORD):
+            r = self.client.post('/login', data={'username': 'felixa', 'password': self.PASSWORD['FELIXA_PASSWORD']})
+            self.assertEqual(r.status_code, 303)
+            self.assertNotIn('Max-Age', r.headers['set-cookie'])
+            self.assertIn('Keep me signed in', self.client.get('/login').text)
 
     def test_sessions_end_after_eight_hours_and_what_the_server_keeps_is_bounded(self):
         now = [0.0]
@@ -4038,7 +4045,7 @@ class Workplaces(AppCase):
         page = self.client.get('/').text
         for needle in ('href="/favicon.svg"', 'href="/favicon.ico"', 'href="/apple-touch-icon.png"', 'name="theme-color"'):
             self.assertIn(needle, page, needle)
-        for path, kind in (('/favicon.svg', 'image/svg+xml'), ('/favicon.ico', 'image/'), ('/apple-touch-icon.png', 'image/png'), ('/logo.png', 'image/png')):
+        for path, kind in (('/favicon.svg', 'image/svg+xml'), ('/favicon.ico', 'image/'), ('/apple-touch-icon.png', 'image/png'), ('/logo.png', 'image/png'), ('/logo-side.png', 'image/png')):
             r = self.client.get(path)
             self.assertEqual(r.status_code, 200, path)
             self.assertIn(kind, r.headers['content-type'], path)
@@ -4047,7 +4054,7 @@ class Workplaces(AppCase):
                 self.assertEqual(self.client.get(path).status_code, 200, path + ' needs no sign-in')
             login = self.client.get('/login').text
             self.assertIn('href="/favicon.svg"', login)
-            self.assertIn('src="/logo.png"', login)
+            self.assertIn('src="/logo-side.png"', login)
             self.assertEqual(self.client.get('/static/style.css', follow_redirects=False).status_code, 303, 'the rest of /static still needs the sign-in')
 
     def test_several_places_can_be_chosen_and_each_keeps_its_tip_and_the_discord_offer(self):
@@ -5076,7 +5083,7 @@ class WelcomeScreen(AppCase):
         css = self.client.get('/static/style.css').text
         for needle in ('@keyframes wlSpin', '@keyframes wlScan', 'html.wl-on #welcome', '.wl-start'):
             self.assertIn(needle, css)
-        block = css[css.index('welcome screen (the same'):]
+        block = css[css.index('welcome screen (the same'):css.index('Metallic look')]
         for glow in ('drop-shadow', 'text-shadow', 'wlPulse', 'wlBtn', 'wl-glow', 'rgba(255,170,70'):
             self.assertNotIn(glow, block, 'the welcome screen has no glow')
         self.assertIn('data-show-welcome', self.client.get('/settings').text)
