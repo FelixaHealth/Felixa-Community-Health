@@ -1,0 +1,23 @@
+# Felixa Phantom on the same server and in the same style as Hermit's: Phantom listens on 127.0.0.1 only, Caddy is the only public door (HTTPS).
+# Light setup: no model on the server, Claude reads through an API key (FELIXA_NO_LOCAL_MODEL=1).
+# Nothing from the analyses leaves this server: the master (see MASTER.md) is never sent results.
+services:
+  phantom:
+    build: ..
+    restart: unless-stopped
+    ports: [ "127.0.0.1:8830:8080" ]
+    environment:
+      FELIXA_NO_LOCAL_MODEL: "1"
+      FELIXA_ANTHROPIC_API_KEY: ${FELIXA_ANTHROPIC_API_KEY:?set FELIXA_ANTHROPIC_API_KEY in .env}
+      FELIXA_PASSWORD: ${FELIXA_PASSWORD:?set FELIXA_PASSWORD in .env (at least 12 characters)}
+      FELIXA_USERNAME: ${FELIXA_USERNAME:-felixa}
+      FELIXA_ALLOWED_HOSTS: ${PHANTOM_DOMAIN:?set PHANTOM_DOMAIN in .env}
+      FORWARDED_ALLOW_IPS: "*"
+    volumes: [ "phantom-data:/data" ]
+  caddy:
+    image: caddy:2
+    network_mode: host
+    restart: unless-stopped
+    environment: { PHANTOM_DOMAIN: "${PHANTOM_DOMAIN:?set PHANTOM_DOMAIN in .env}" }
+    volumes: [ "./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy-data:/data" ]
+volumes: { phantom-data: {}, caddy-data: {} }
